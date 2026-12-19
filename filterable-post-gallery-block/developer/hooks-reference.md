@@ -7,9 +7,9 @@ audience: developers
 
 # Hooks reference
 
-The gallery code does not fire any action or filter of its own. The bundled Pluximo modules in `modules/foundation` and `modules/admin-shell` fire the hooks on this page. Other Pluximo plugins fire the same hooks.
+Use this hooks reference to see which WordPress hooks Filterable Post Gallery Block uses and which shared Pluximo hooks ship with it. The gallery code does not fire any action or filter of its own. The bundled Pluximo modules in `modules/foundation` and `modules/admin-shell` provide the hooks below. Other Pluximo plugins ship the same hooks.
 
-## WordPress hooks that the plugin uses
+## Which WordPress hooks does the plugin use?
 
 | Hook | Type | Callback |
 | --- | --- | --- |
@@ -34,15 +34,11 @@ To clear the gallery cache from your own code, call the public method:
 \Pluximo\FilterablePostGallery\Gallery\QueryCache::clear_all();
 ```
 
-## Actions
+## Shared Pluximo hooks reference (actions)
 
 ### `pluximo_foundation_initialized`
 
-Fires one time when the Pluximo Foundation module boots.
-
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `$version` | string | Foundation version, for example `1.0.0`. |
+Declared in `Foundation::init()` with one parameter (`string $version`, for example `1.0.0`). In this plugin, no code calls `Foundation::init()`, so the action does not fire.
 
 ```php
 add_action( 'pluximo_foundation_initialized', function ( string $version ): void {

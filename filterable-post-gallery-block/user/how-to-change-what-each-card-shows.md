@@ -7,12 +7,12 @@ audience: site owners
 
 # How to change what each card shows
 
-A card is one item in the gallery grid. How you change the card depends on the type of card in your gallery.
+You can change what each card shows in your gallery grid, depending on whether your gallery uses a Gallery Card or a classic card.
 
 - Gallery Card: a new block from the inserter has this card. You edit it with blocks.
 - Classic card: the Elementor widget, and a gallery without a Gallery Card, use this card. You change it with switches.
 
-## Edit a Gallery Card in the block editor
+## How do I change what each card shows in a Gallery Card?
 
 The default post card has the featured image, the categories, the title, and the excerpt. The default product card has the featured image, the sale badge, the title, the price, and the add to cart button.
 
@@ -44,7 +44,7 @@ A gallery without a Gallery Card, such as a page made by the Create Shop Page AI
 
 The classic card shows the excerpt only when the post has a hand-written excerpt. It also shows the name of the first category on the image.
 
-## Change a classic card in Elementor
+## How do I change a classic card in Elementor?
 
 1. Select the Filterable Post Gallery widget.
 2. In the Content tab, turn Show content, Show placeholder image, or Open image in lightbox on or off.

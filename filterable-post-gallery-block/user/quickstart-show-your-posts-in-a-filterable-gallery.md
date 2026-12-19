@@ -7,13 +7,13 @@ audience: site owners
 
 # Show your posts in a filterable gallery
 
-In this tutorial, you add a gallery of your blog posts to a new page. At the end, visitors can click a category button to see only the posts in that category. It takes about 5 minutes.
+In this tutorial, you show your posts in a filterable gallery on a new page so visitors can click a category button to view matching posts. It takes about 5 minutes.
 
-## Before you start
+## What do you need to show posts in a filterable gallery?
 
 You need these things:
 
-- WordPress 6.9 or newer, with the plugin installed and active.
+- WordPress 6.9 or newer and PHP 8.2.35 or newer, with the plugin installed and active.
 - At least two published posts in two different categories.
 - A featured image on each post. Posts without one show no image in the default card.
 

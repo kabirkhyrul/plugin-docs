@@ -7,11 +7,11 @@ audience: site owners
 
 # How to show products in a filterable gallery
 
-You can show your WooCommerce products in a gallery with one button for each product category or product tag. Each product card shows the image, a sale badge, the title, the price, and an add to cart button.
+You can show WooCommerce products in a filterable gallery with one button for each product category or product tag. Each product card shows the image, a sale badge, the title, the price, and an add to cart button.
 
 Before you start, make sure that WooCommerce is active and that you have published products.
 
-## Add a new product gallery
+## How do I add products in a filterable gallery?
 
 1. Open a page in the block editor.
 2. Click the + button at the top left of the editor.
@@ -23,7 +23,7 @@ The Filterable Product Gallery block shows only when WooCommerce is active.
 
 ![A published product gallery with Accessories and Clothing buttons, prices, sale badges, and Add to cart buttons](../images/front-end-product-gallery.png)
 
-## Change a post gallery to a product gallery
+## How do I change a post gallery to a product gallery?
 
 1. Click the gallery block to select it.
 2. In the right sidebar, click the Settings tab (the gear icon).
@@ -33,7 +33,7 @@ The Filterable Product Gallery block shows only when WooCommerce is active.
 
 When you change the source, the plugin replaces the card layout with the default product card. Your changes to the old card layout are lost.
 
-## Which products show
+## Which products appear in the gallery?
 
 The gallery shows only published products. It does not show these products:
 

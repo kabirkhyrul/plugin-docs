@@ -15,7 +15,7 @@ The plugin needs WordPress 6.9 or newer and PHP 8.2.35 or newer. To show product
 
 Start with the quickstart:
 
-- [Show your posts in a filterable gallery](user/quickstart-show-your-posts-in-a-filterable-gallery.md)
+- [Show your posts in a filterable gallery](user/quickstart-show-your-posts-in-a-filterable-gallery.md) (tutorial)
 
 How-to guides:
 
@@ -34,8 +34,10 @@ Reference and help:
 
 ## Developer docs
 
-- [How a gallery is built](developer/how-a-gallery-is-built.md)
+- [How a gallery is built](developer/how-a-gallery-is-built.md) (explanation)
 - [Block attributes reference](developer/block-attributes-reference.md)
 - [Elementor widget reference](developer/elementor-widget-reference.md)
 - [Hooks reference](developer/hooks-reference.md)
 - [AI abilities reference](developer/ai-abilities-reference.md)
+
+The plugin does not register its own REST routes, WP-CLI commands, or shortcodes.

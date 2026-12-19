@@ -7,15 +7,16 @@ audience: site owners
 
 # How to connect an AI assistant
 
-You can connect an AI app to your site so that it can preview galleries, clear the gallery cache, and make shop pages. The app connects through MCP (Model Context Protocol, a standard way for AI apps to work with a site).
+You can connect an AI assistant to your WordPress site so it can preview galleries, clear the gallery cache, and make draft shop pages.
 
 Before you start, make sure that you have these things:
 
-- An administrator account.
+- WordPress 6.9 or newer.
+- An Administrator account.
 - A site address that starts with `https://`. If your site does not have one, ask your host to turn on SSL.
 - One of these AI apps: VS Code, Cursor, Claude Code, ChatGPT Desktop, or Claude Desktop.
 
-## Connect the app
+## How do I connect an AI assistant?
 
 1. In your WordPress admin, click Pluximo in the left menu.
 2. Click the Connect AI tab.
@@ -29,16 +30,16 @@ Do step 5 before you leave the page. The page shows the links and the keys one t
 
 Keep the links and the keys private. They give access to your site.
 
-The AI app acts as your user account. It can use only the MCP connection of your site, not other parts of the WordPress REST API.
+The AI assistant acts as your user account. It can use only your site's AI tools, not other parts of WordPress.
 
-## Test the connection
+## How do I test the connection?
 
 1. Open a new chat in your AI app.
 2. Ask: "Preview the gallery for my posts."
 
 If the assistant shows a list of your posts, the connection works.
 
-## Disconnect an app
+## How do I disconnect an app?
 
 1. Go to `Pluximo > Extensions & Support`.
 2. Click the Connect AI tab.

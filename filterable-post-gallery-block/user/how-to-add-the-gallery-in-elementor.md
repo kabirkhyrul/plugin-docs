@@ -7,9 +7,9 @@ audience: site owners
 
 # How to add the gallery in Elementor
 
-You can add the gallery to an Elementor page with the Filterable Post Gallery widget. Before you start, make sure that Elementor is active.
+You can add the gallery in Elementor with the Filterable Post Gallery widget so visitors can filter your posts or products on any Elementor page. Before you start, make sure that Elementor is active.
 
-## Add the widget
+## How do I add the gallery in Elementor?
 
 1. Open the page in Elementor.
 2. In the widget panel, type "Filterable Post Gallery" in the search field.
@@ -19,15 +19,15 @@ You can add the gallery to an Elementor page with the Filterable Post Gallery wi
 6. In Items per filter, type a number from 2 to 16.
 7. Click Publish or Update.
 
-## Set the default filter
+## How do I set the default filter?
 
 The Default filter field is a text field. Type one of these values:
 
 - `all` to show all items when the page opens.
 - `term-none` to show the Uncategorized items.
-- `term-` and the ID of a category or tag, for example `term-12`.
+- `term-` followed by the ID number of a category or tag, for example `term-12`.
 
-To find the ID of a category, go to `Posts > Categories` and hold the pointer over the category name. The ID is the `tag_ID` value in the link at the bottom of the browser.
+To find the ID number of a category, go to `Posts > Categories` and hold the pointer over the category name. The ID is the number shown for that category in the link preview at the bottom of your browser.
 
 If the value does not match a filter button, the gallery uses `all`. If Show "All" filter is also off, the first filter button is active when the page opens.
 

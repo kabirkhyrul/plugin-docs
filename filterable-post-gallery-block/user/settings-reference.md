@@ -7,9 +7,9 @@ audience: site owners
 
 # Settings reference
 
-This page lists every setting of the block and the Elementor widget, with its default value.
+Use this settings reference to check every option and default value in the Filterable Post Gallery block and Elementor widget.
 
-## Block editor
+## Block editor settings reference
 
 ### Settings tab, Content panel
 

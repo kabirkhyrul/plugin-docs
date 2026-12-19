@@ -7,9 +7,9 @@ audience: site owners
 
 # How to choose the filter buttons
 
-You can choose which group of labels makes the filter buttons, which button is active when the page opens, and where the buttons sit. A taxonomy is a group of labels for content, such as categories or tags.
+You can choose the filter buttons for your gallery, set which button is active on load, and align the button row. A taxonomy is a group of labels for content, such as categories or tags.
 
-## Choose the taxonomy
+## How do I choose the filter buttons?
 
 1. In the block editor, click the gallery block to select it.
 2. In the right sidebar, click the Settings tab (the gear icon).
@@ -22,7 +22,7 @@ The gallery makes one button for each category or tag that has no child categori
 
 If an item has none of these categories or tags, the gallery adds an Uncategorized button for it.
 
-## Hide the All button
+## How do I hide the All button?
 
 1. Select the gallery block.
 2. In the Settings tab, open the Filters panel.
@@ -30,7 +30,7 @@ If an item has none of these categories or tags, the gallery adds an Uncategoriz
 
 When the All button is hidden and the default filter is All, the first filter button is active when the page opens.
 
-## Choose the active button when the page opens
+## How do I choose the active button on load?
 
 1. Select the gallery block.
 2. In the Settings tab, open the Filters panel.
@@ -39,7 +39,7 @@ When the All button is hidden and the default filter is All, the first filter bu
 
 The list shows All, each category or tag that has items, and Uncategorized. If you choose a parent category, or a value that has no button in the gallery, the gallery uses All.
 
-## Align the buttons
+## How do I align the buttons?
 
 1. Select the gallery block.
 2. In the Settings tab, open the Filters panel.
@@ -47,7 +47,7 @@ The list shows All, each category or tag that has items, and Uncategorized. If y
 
 ![The Filters panel with Show "All" filter button, Default active filter, and Filter buttons alignment](../images/settings-filters-panel.png)
 
-## Set the number of items for each button
+## How do I set the number of items per button?
 
 1. Select the gallery block.
 2. In the Content panel, drag the Items per filter slider to a number from 2 to 16.

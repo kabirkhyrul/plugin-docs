@@ -7,7 +7,9 @@ audience: developers
 
 # AI abilities reference
 
-The plugin registers three abilities with the WordPress Abilities API (WordPress 6.9 and newer). Each ability is in the category `filterable-post-gallery-block` (label: Filterable Post Gallery). Each ability has `show_in_rest` set to `true` and is a public MCP tool, so the MCP Adapter plugin exposes it to AI apps.
+Filterable Post Gallery Block registers three AI abilities with the WordPress Abilities API (WordPress 6.9 and newer). Each ability is in the category `filterable-post-gallery-block` (label: Filterable Post Gallery). Each ability has `show_in_rest` set to `true` and is a public MCP tool, so the MCP Adapter plugin exposes it to AI apps.
+
+## How do AI abilities authenticate?
 
 The plugin does not register REST routes of its own. You run an ability through the core route:
 
@@ -16,6 +18,10 @@ The plugin does not register REST routes of its own. You run an ability through 
 ```
 
 Core picks the HTTP method from the ability annotations. A read-only ability needs `GET`, with the input in the `input` query parameter. Other abilities here need `POST`, with `input` in the JSON body.
+
+Application Passwords created from the Connect AI tab (`Pluximo AI YYYY-MM-DD HH:MM`, managed by `Pluximo\Foundation\AiConnection`) are restricted to `/wp-json/mcp/mcp-adapter-default-server`:
+- Other REST routes return `WP_Error` code `pluximo_ai_route_forbidden` (HTTP `403`, message `This AI connection can only use the MCP route.`).
+- XML-RPC requests fail with `WP_Error` code `pluximo_ai_xmlrpc_forbidden` (message `This AI connection can only use the MCP route.`).
 
 | Ability | Method | Capability |
 | --- | --- | --- |
