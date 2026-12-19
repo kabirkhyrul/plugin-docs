@@ -2,7 +2,7 @@
 
 This page lists all `plxai` commands. `plxai` is the command-line client the AI agent uses with Pluximo AI Editor. You can also run it yourself to check or fix things.
 
-Run it from the workspace root or any folder below it:
+From the workspace root, run the installed client with its relative path.
 
 ```
 .agents/skills/pluximo-ai-editor/plxai <command> [options]
@@ -12,11 +12,11 @@ The examples below shorten this to `plxai`.
 
 ## General rules
 
-- Output uses one line per result. Every error starts with `ERR` and ends with a `hint:` line.
+- Errors start with `ERR`. Some include a `hint:` line with a suggested next step.
 - Any value can be `@file` to read from a file, or `@-` to read from stdin. Put JSON in a file under `.agents/` and pass `@.agents/file.json` to avoid shell quoting problems. `plxai` refuses to read the key file this way.
-- **Repeated writes.** `plxai` skips a write identical to one it already ran and prints `SKIPPED`. Add `--force` to send it again.
-- **Read cache.** `plxai` caches reads for 10 minutes. Any write clears the cache. Add `--force` to fetch fresh data.
-- `plxai` only sends requests to the site in the key file, or to a subsite below it that the site lists (see [Multisite](#multisite)). It refuses full URLs to other hosts.
+- **Repeated WordPress writes.** `plxai` skips a write identical to one it already ran and prints `SKIPPED`. Add `--force` to send it again.
+- **WordPress read cache.** `plxai` caches reads for 10 minutes. A write clears the cache. Add `--force` to fetch fresh data.
+- **Destinations.** WordPress requests go to the paired site or a [subsite it lists](#multisite). [Google commands](#google-analytics-tag-manager-and-search-console) contact Google directly and bypass the WordPress cache and duplicate-write checks. If a Google write times out, check the current state before retrying.
 - `plxai` needs `curl`, or `curl.exe` on Windows. Each request has a 90-second timeout.
 
 ## Setup and status
@@ -146,6 +146,142 @@ plxai call POST ai-bridge/v1/content/find --json '{"search":"home","type":"pages
 ```
 
 `call` sends a request to any `ai-bridge/v1` route with the same key. Passing `--raw` prints the response as-is. The key cannot reach other REST namespaces such as `wp/v2`, which return `pluximo_agent_route` with HTTP 403. See [REST API reference](14-developer-rest-api.md).
+
+## Google Analytics, Tag Manager, and Search Console
+
+These commands use the Google login saved for your computer's user account across workspaces. They work without a paired site or `plxai trust`, except [`google setup`](#one-command-setup), which saves IDs to the paired site. Check the account, property, container, or site before making changes.
+
+**Check your installed build.** Run `plxai google --help`, `plxai ga4 --help`, `plxai gtm --help`, and `plxai gsc --help`. Older builds can list resources but lack `--allow-delete`, `setup`, `delete-account`, `delete-property`, `create-container`, `delete-container`, `add-site`, and `remove-site`. If a command is missing, update the installed client from a verified Pluximo release that includes it before continuing.
+
+Sign-in opens `accounts.google.com` in the browser. Token exchange, refresh, and revocation use `oauth2.googleapis.com`. Product requests go to `analyticsadmin.googleapis.com`, `analyticsdata.googleapis.com`, `tagmanager.googleapis.com`, `searchconsole.googleapis.com`, `www.googleapis.com/siteVerification/v1/`, and `www.googleapis.com/oauth2/v3/userinfo` only. `google setup` also opens Google's Terms of Service page on `analytics.google.com` (and, with no Tag Manager account, `tagmanager.google.com`) in the browser, and reads the site's homepage and `robots.txt` over HTTPS without the key.
+
+### Google login
+
+Choose one sign-in command. For read-only access on the first sign-in, add `--readonly` to the command with `--credentials`. Replace the example path with your downloaded file.
+
+```
+plxai google auth --credentials ~/Downloads/client_secret.json
+plxai google auth                                    # reuse saved client credentials
+plxai google auth --readonly                         # read-only permissions
+plxai google auth --allow-delete                     # adds permission to delete GTM containers
+plxai google status                                  # token state and granted permissions
+plxai google logout                                  # request revocation and remove the local login
+```
+
+- `--credentials` takes the JSON file of a **Desktop app** OAuth client from Google Cloud Console. You can also set `PLXAI_GOOGLE_CLIENT_SECRETS`, or `PLXAI_GOOGLE_CLIENT_ID` and `PLXAI_GOOGLE_CLIENT_SECRET`. A later `auth` reuses the saved client.
+- Enable the Google Analytics Admin API, Google Analytics Data API, Tag Manager API, Google Search Console API, and Site Verification API in the same Google Cloud project. `google setup` needs the Site Verification API.
+- Login uses PKCE on a `127.0.0.1` callback and waits up to 180 seconds. Wait for `OK google connected` in the terminal. The browser shows success before the token exchange finishes.
+- The client saves credentials and tokens in `~/.config/plxai/google-oauth.json` with mode `0600` on macOS. `@file` refuses to read it. The client refreshes access automatically when it has a valid refresh token. For external OAuth apps in **Testing**, [Google expires refresh tokens after seven days](https://developers.google.com/identity/protocols/oauth2#expiration) for these scopes. Sign in again if refresh fails.
+- By default, `auth` asks for edit permissions for GA4, Tag Manager (containers, versions, publish), and Search Console, plus `siteverification.verify_only` for the Search Console meta-tag verification and `userinfo.email` so `google setup` can show which Google account it uses. `--readonly` asks for read permissions only, without either.
+- A login saved by an older build lacks `userinfo.email` and may lack `siteverification.verify_only`. `google setup` then stops with `ERR this Google login lacks <scopes>` before any change. Run `plxai google auth` again and check `plxai google status`.
+- `--allow-delete` requests `tagmanager.delete.containers` and cannot be combined with `--readonly`. To request the default scopes again, run `plxai google auth` without the flag. Check `plxai google status` for the scopes saved after sign-in. Omitting a scope from a request does not prove that Google revoked earlier access.
+- GA4 account and property deletes and Search Console removal use the default edit permissions. Your Google account must also have permission to make the change.
+- `logout` requests revocation and removes the saved login. It does not check Google's HTTP response to the revocation request. To confirm or remove access, check [your Google Account connections](https://myaccount.google.com/connections).
+
+### One-command setup
+
+```
+plxai google setup https://example.com
+plxai google setup https://example.com --account 123 --region GB --timezone Europe/London --currency GBP
+plxai google setup https://example.com/support --site https://example.com/support
+```
+
+`google setup` connects GA4, Tag Manager, Search Console, and Pluximo Site Kit for the paired site in one run. Unlike the other Google commands, it needs the paired site and `plxai trust`, because it saves the IDs to WordPress. Every step skips what already exists, so a rerun continues where the last run stopped.
+
+- `<site_url>` must be the paired site, or the `--site` subsite, and start with `https://`. Anything else stops with `ERR <url> is not the paired site <site>` or `ERR Google setup needs an https:// site` before a request is sent.
+- Pluximo Site Kit must be active on the site. It prints the GA4 and GTM IDs for logged-out visitors when the WordPress environment type is `production`, and it prints the Search Console verification meta tag for every visitor.
+- Each step prints a numbered line, then `OK`, `skip`, or `WARN` lines. A finished run ends with `OK google setup done for <site>: GA4 <G-ID> (property #<id>), GTM <GTM-ID>, Search Console <site>/`.
+
+| Step | What it does |
+|---|---|
+| 1 Login | Checks that the saved login has `analytics.edit`, `tagmanager.edit.containers`, `tagmanager.edit.containerversions`, `tagmanager.publish`, `webmasters`, `siteverification.verify_only`, and `userinfo.email`, then prints the signed-in email. A missing scope stops with `ERR this Google login lacks <scopes>` before any change. |
+| 2 GA4 account | Uses your existing accounts. With none, it asks Google for an account ticket (display name = the site's host, `--region` defaults to `US`, redirect `http://127.0.0.1:<port>/`) and opens the Terms of Service page with `authuser=<email>`. It also prints the link. If Google refuses the ticket, it opens the normal Analytics sign-up page instead. It checks every 10 seconds for up to 15 minutes, then stops with `ERR no GA4 account after 15 minutes`. |
+| 3 GA4 property | Reuses the property whose web stream points at the site's host (`www.` ignored), else a property named after the host. Otherwise it creates a property named after the host in `--account` or the first account (`--timezone` defaults to `UTC`, `--currency` to `USD`) and adds a web stream. It sets event data retention to 14 months unless it already is. |
+| 4 Tag Manager | With no Tag Manager account, it opens the account creation page and waits; Google has no API for this. It reuses a container whose name or domain matches the host, else creates a `web` container named after the host. It publishes the first workspace only when no version is live. If the live version has a Google tag (`googtag` or `gaawc`), it prints a `WARN` because Site Kit already loads GA4 and visits would count twice. |
+| 5 Site Kit | Saves `plx_kit_ga_id` and `plx_kit_gtm_id` through `ai-bridge/v1/content/edit`. It skips a value that already matches. A different value stays as it is, and `WARN` prints the `plxai edit --option <name> --overwrite --new <value>` command to replace it. |
+| 6 Search Console | Skips verification when `gsc sites` lists `<site>/` with a permission other than `siteUnverifiedUser`. Otherwise it gets a `META` token, saves it to `plx_kit_gsc_verification`, checks that the homepage shows the tag, and asks Google to verify. Then it adds `<site>/` if missing and submits the sitemap if not yet listed: the first `Sitemap:` line in `robots.txt` on the site, else `<site>/wp-sitemap.xml`. |
+| 7 Live check | Fetches the homepage with a cache-busting query. Each ID found once prints `OK`; missing or repeated IDs print `WARN`. Other `G-`, `GTM-`, or `UA-` IDs on the page print `WARN` about double counting. Then it prints GA4 realtime `activeUsers` for the last 30 minutes. |
+
+- If the homepage lacks the verification tag, step 6 stops with `ERR the homepage does not show the verification meta tag yet.` Update and activate Pluximo Site Kit, clear any page cache, and run setup again.
+- The WordPress writes appear in `plxai log` as `google setup: saved option <name>=<value>`. Unlike other writes, setup reads the current option values first instead of skipping repeats through the journal.
+- Realtime counts only visitors who click **Allow** on Site Kit's cookie notice. Test in a private window.
+
+### GA4
+
+```
+plxai ga4 accounts                                   # accounts and their properties
+plxai ga4 properties --account 123
+plxai ga4 create-property --account 123 --name "My shop" --timezone Europe/London --currency GBP
+plxai ga4 streams 456
+plxai ga4 create-stream 456 --url https://example.com --name "Website"
+plxai ga4 report 456 --metrics activeUsers,sessions --dimensions date --start 28daysAgo --end today --limit 25
+plxai ga4 realtime 456
+plxai ga4 delete-property 456                        # dry run
+plxai ga4 delete-account 123                         # dry run for the entire account
+```
+
+- To start a new account or set data retention, use [`google setup`](#one-command-setup). It opens Google's Terms of Service page for a new account and sets event data retention to 14 months.
+- `create-property` requires an existing Analytics account and defaults to time zone `UTC` and currency `USD`.
+- `report` and `realtime` accept `--json` for a full Data API request body.
+- Deleting an account includes all its properties and their streams. To keep the account, target only the property. [GA4 Trash](https://support.google.com/analytics/answer/9305176?hl=en) allows recovery for 35 days.
+
+### Tag Manager
+
+```
+plxai gtm accounts
+plxai gtm containers 111
+plxai gtm create-container 111 --name "example.com" --context web
+plxai gtm workspaces 111 222
+plxai gtm list tags 111 222 --workspace 3
+plxai gtm create tag 111 222 --json @.agents/tag.json --workspace 3
+plxai gtm publish 111 222 --name "v2" --notes "Add GA4 tag"
+plxai gtm delete-container 111 222                   # dry run
+```
+
+- `--context` is `web` by default. Google also accepts `server`, `android`, `ios`, and `amp`.
+- Use `list` with `tags`, `triggers`, or `variables` and `create` with `tag`, `trigger`, or `variable`. Without `--workspace`, `list`, `create`, and `publish` use the container's first workspace.
+- `publish` creates a version from the workspace and publishes it. It stops if Google reports a compiler error.
+- A preview only needs read access. For a confirmed deletion, sign in with `plxai google auth --allow-delete` and check `plxai google status` for `tagmanager.delete.containers`.
+- The account remains available after container deletion. To delete an account, use the Tag Manager website. You can [restore a container from Trash](https://support.google.com/tagmanager/answer/7106144?hl=en) for 30 days. Republish it after restoring.
+
+### Search Console
+
+```
+plxai gsc sites
+plxai gsc add-site https://example.com/
+plxai gsc add-site sc-domain:example.com
+plxai gsc report https://example.com/ --dimensions query,page --start 28daysAgo --limit 25
+plxai gsc sitemaps https://example.com/
+plxai gsc submit-sitemap https://example.com/ https://example.com/sitemap.xml
+plxai gsc inspect https://example.com/ https://example.com/about/
+plxai gsc remove-site https://example.com/           # dry run
+```
+
+- `<site>` is a URL-prefix property such as `https://example.com/` or a domain property such as `sc-domain:example.com`, written as `gsc sites` lists it.
+- To verify ownership, use [`google setup`](#one-command-setup). It verifies the URL-prefix property `https://example.com/` with a meta tag that Pluximo Site Kit prints. plxai has no DNS verification, so a Domain property (`sc-domain:`) must be verified in Search Console.
+- `add-site` adds a property to your list without verifying it. Check ownership in Search Console and complete verification if prompted.
+- `remove-site` removes the property from your list without erasing historical search data. **If you are the last verified owner, all users lose access.** [Google explains how to regain access](https://support.google.com/webmasters/answer/9357768?hl=en). You may need to verify ownership again.
+
+### How do Google deletes stay safe?
+
+The four commands below accept a matching `--confirm` on the first call. The CLI does not require a previous preview or prompt for approval. **For a preview, omit `--confirm` entirely.** Adding `--dry-run` does not override a matching `--confirm`. When working with an agent, review the preview together and approve the exact targets before the agent supplies `--confirm`.
+
+1. **Dry run by default.** Without `--confirm`, the command prints the resource and what is inside it, then `DRY RUN nothing deleted`. GA4 accounts list their properties, GA4 properties list their data streams, GTM containers list their workspaces, and Search Console sites list their sitemaps.
+2. **Confirm with the exact ID.** `--confirm` must repeat the same account ID, property ID, container ID, or site. A different value stops with `ERR --confirm ... does not match` and deletes nothing.
+3. **Check after delete.** After Google accepts the delete, plxai lists the resources again. If Google still lists the deleted one, plxai prints an `ERR` line instead of `OK`.
+
+These are **separate alternatives** for approved deletions. Use only the command for the target you reviewed. The GTM confirmation takes the numeric container ID, and the Search Console confirmation includes the exact URL or domain property.
+
+| Target | Example after approval |
+|---|---|
+| GA4 property | `plxai ga4 delete-property 456 --confirm 456` |
+| Entire GA4 account | `plxai ga4 delete-account 123 --confirm 123` |
+| GTM container | `plxai gtm delete-container 111 222 --confirm 222` |
+| Search Console property | `plxai gsc remove-site https://example.com/ --confirm https://example.com/` |
+
+After a [full reset](16-google-analytics-tag-manager-search-console.md#how-do-i-start-fresh), run `plxai ga4 accounts`, `plxai gtm accounts`, `plxai gtm containers 111` (use your account ID), and `plxai gsc sites` again. Check that only the approved targets are gone. These commands leave WordPress tracking code in place.
+
+The list, create, report, inspect, and publish commands accept `--raw` to print Google's JSON response. `google setup`, `add-site`, and `submit-sitemap` do not.
 
 ## Multisite
 

@@ -49,6 +49,15 @@ Your agent asks before it changes a theme PHP file you did not name. If a PHP ch
 
 Before the agent changes or deletes data, it checks how many items will change. It asks you before it deletes anything.
 
+## Google Analytics, Tag Manager, and Search Console
+
+- "Set up Google Analytics, Tag Manager, and Search Console for my site."
+- "How many visitors did the site have last week?"
+- "Which search terms bring people to the site?"
+- "Show me which Analytics property and data streams my shop uses. Preview what would be removed and wait for my approval."
+
+Before a reset, check the names and IDs in the preview. Approve only the items you want to remove. See [Set up Google Analytics with AI](16-google-analytics-tag-manager-search-console.md) for one-step setup, sign-in, recovery options, and how to rebuild tracking.
+
 ## Tips for good results
 
 - Name the page. "Home page" or "the post called Spring news" works better than "the main page".

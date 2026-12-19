@@ -108,7 +108,7 @@ After you publish, replace the `.md` links inside the posts with the real post U
 - Post title: plxai command reference
 - Slug: `plxai-command-reference`
 - SEO title: plxai command reference for Pluximo AI Editor
-- Meta description: Reference for all plxai commands with examples for finding, reading, editing, creating, bulk updates, styles, database queries, theme files, and raw bridge calls.
+- Meta description: Reference for all plxai commands with examples for editing, creating, styles, database queries, theme files, and GA4, Tag Manager, and Search Console.
 - Focus keyphrase: plxai commands
 
 ## 14-developer-rest-api.md
@@ -126,3 +126,11 @@ After you publish, replace the `.md` links inside the posts with the real post U
 - SEO title: Fix an AI-looking website design in WordPress
 - Meta description: Fix an AI-looking website design on WordPress. Your AI agent finds gradients, glows, emoji, and hype words, then cleans up the page with your approval.
 - Focus keyphrase: AI-looking website design
+
+## 16-google-analytics-tag-manager-search-console.md
+
+- Post title: Set up Google Analytics with AI in WordPress
+- Slug: `google-analytics-tag-manager-search-console`
+- SEO title: Set up Google Analytics with AI in WordPress
+- Meta description: Set up Google Analytics with AI in one step: Analytics, Tag Manager, Search Console, and tracking. Accept Google's terms once, the agent does the rest.
+- Focus keyphrase: set up Google Analytics with AI
