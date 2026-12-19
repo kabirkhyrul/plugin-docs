@@ -10,14 +10,14 @@ Sell Post takes payments through Paddle. Sandbox and Live are two separate Paddl
 
 1. Start in Sandbox. In **Pluximo > Sell Post**, turn on **Use the sandbox environment**.
 2. In Paddle, go to **My account > Settings > Authentication**.
-3. Create a **client-side token**. Sandbox tokens start with `test_`. Paste it in **Client-side token**.
-4. Create an **API key** with these permissions:
+3. Create an **API key** with these permissions:
    - **Customer: Read** (required). Sell Post reads the buyer's email.
    - **Transaction: Read** (required). Sell Post confirms payments and refunds.
-   - **Checkout settings: Read** (optional). Sell Post can then show your default payment link.
-5. Paste the API key and click **Save**. Paddle shows the key only once.
-6. Click **Test connection**. Both required permissions must show ✓.
-7. Set your **default payment link** in Paddle under **Checkout > Checkout configuration**. Use a page on your site. Without it, checkout fails with "Something went wrong."
+   - **Client-side token: Write**, **Notification setting: Write**, and **Checkout settings: Write** (recommended). These let **Set up automatically** create your client-side token, webhook destination, and default payment link. If you set those up by hand, you can add **Checkout settings: Read** (optional) so Sell Post can show your default payment link.
+4. Paste the API key in **API key** and click **Save changes**. Paddle shows the key only once.
+5. Click **Set up automatically** to create the client-side token, webhook destination, webhook secret key, and default payment link. If you prefer manual setup, create a **client-side token** in Paddle (sandbox tokens start with `test_`), paste it under **Manual setup > Client-side token**, and click **Save changes**.
+6. Click **Test connection**. Both required permissions must show as passed.
+7. Make sure your **default payment link** is set in Paddle under **Checkout > Checkout configuration** to a page on your site. Without it, checkout fails with "Something went wrong."
 
 If Test connection says the key is for the other environment, you pasted a Live key in Sandbox, or a Sandbox key in Live. Sandbox keys contain `_sdbx`.
 
@@ -27,14 +27,16 @@ If the default payment link shows **Check in Paddle**, the key does not have Che
 
 Paddle tells your site about payments and refunds through a webhook.
 
-1. In Sell Post, click **Copy** next to **Webhook URL**.
+If you clicked **Set up automatically**, Sell Post already created the destination and saved its secret key. To set it up by hand:
+
+1. In Sell Post, under **Manual setup**, click **Copy** next to **Webhook URL**.
 2. In Paddle, go to **Events > Notifications > New destination**.
 3. Paste the URL and select these events:
    - `transaction.completed`
    - `adjustment.created`
    - `adjustment.updated`
-4. Save the destination. Open it again and copy the **Secret key** (starts with `pdl_ntfset_`).
-5. Paste the secret in **Webhook secret key** and click **Save**.
+4. Save the destination. Open **⋯ > Edit destination** and copy the **Secret key** (starts with `pdl_ntfset_`).
+5. Paste the secret in **Webhook secret key** and click **Save changes**.
 6. Send a test event from Paddle, or make a sandbox purchase.
 
 Sell Post shows the last signed event and its time. It accepts only events with a valid signature.
@@ -89,13 +91,12 @@ You can also revoke or restore a license by hand in **Licenses**.
 Live is a separate Paddle account. Nothing carries over from Sandbox.
 
 1. In Paddle Live, approve your domain under **My account > Settings > Website approval**.
-2. Set your live **default payment link** under **Checkout > Checkout configuration**.
-3. Create a live client-side token (starts with `live_`) and a live API key with the same permissions as in Sandbox.
-4. Create a live notification destination with the same three events. Copy its secret key.
-5. Create your live products and prices.
-6. In Sell Post, turn off **Use the sandbox environment**, paste the live token, API key, and webhook secret, and click **Save**.
-7. Click **Test connection** again.
-8. Verify the live webhook again.
-9. Change the price ID in every Buy Now Button block to the live price ID.
+2. Create a live API key with the same permissions as in Sandbox.
+3. Create your live products and prices.
+4. In Sell Post, turn off **Use the sandbox environment**, paste the live API key, and click **Save changes**.
+5. Click **Set up automatically** to create the live client-side token, webhook destination, webhook secret key, and default payment link. Or create them by hand in Paddle (live tokens start with `live_`, default payment link under **Checkout > Checkout configuration**, and notification destination with the same three events), paste them under **Manual setup**, and click **Save changes**.
+6. Click **Test connection** again.
+7. Verify the live webhook again by sending a test event or making a purchase.
+8. Change the price ID in every Buy Now Button block to the live price ID.
 
 After you switch to Live, the checklist asks you to recheck the credentials, default payment link, webhook, and live prices.
