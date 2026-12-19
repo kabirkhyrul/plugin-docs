@@ -7,7 +7,9 @@ audience: site owners
 
 # How to see blocked checkout attempts
 
-Checkout Bot Shield writes each blocked attempt to the WooCommerce logs. It also writes each unblock request from an AI assistant there.
+Checkout Bot Shield records blocked checkout attempts and AI assistant unblock requests in the WooCommerce logs.
+
+## How do I view blocked checkout attempts?
 
 1. In your WordPress dashboard, go to `WooCommerce > Status > Logs`.
 2. Find the log files whose names start with `cbshield-`. WooCommerce starts a new file each day.
@@ -25,6 +27,6 @@ Each entry has a message and a list of details:
 | `CBShield: Unblock request completed` | Notice | An AI assistant unblocked one shopper or all shoppers. |
 | `CBShield: Unblock request failed` | Warning | An unblock request from an AI assistant did not work. |
 
-The `session_hash` detail is the shopper ID. It is a 64-character code that the plugin makes from the IP address of the shopper. Copy the full value if you want to [unblock that shopper](how-to-unblock-a-shopper.md).
+Each entry includes a 64-character shopper ID made from the shopper's IP address. Copy that full value if you want to [unblock that shopper](how-to-unblock-a-shopper.md).
 
 If you see no `cbshield-` files, the plugin has not blocked anyone yet. For other causes, see [How to fix common problems](how-to-fix-common-problems.md#no-cbshield-log-files).

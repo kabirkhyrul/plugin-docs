@@ -7,11 +7,11 @@ audience: site owners
 
 # How to set up the plugin behind a CDN or proxy
 
-Checkout Bot Shield tells shoppers apart by their IP address. A CDN or proxy is a service that sits between shoppers and your server, for example Cloudflare. If your server sees the address of that service, all shoppers look like one visitor. Then 3 checkouts in 5 minutes, from all shoppers together, block everyone.
+When your store runs behind a CDN or proxy, your server must pass each shopper's real IP address so Checkout Bot Shield can tell visitors apart. A CDN or proxy sits between shoppers and your server, for example Cloudflare. If your server sees only the proxy address, all shoppers look like one visitor, and 3 checkouts in 5 minutes block everyone.
 
-The plugin reads only the address that your web server gives it. It does not read forwarded headers such as `X-Forwarded-For`, because a bot can fake them. Your host must set up the server so that it passes the real shopper address.
+The plugin reads only the address that your web server gives it. It does not read forwarded headers, because a bot can fake them. Your host must set up the server so that it passes the real shopper address.
 
-## Ask your host
+## What should I ask my host behind a CDN or proxy?
 
 1. Send this message to your hosting provider:
 
@@ -21,7 +21,7 @@ I use the Checkout Bot Shield plugin. It tells visitors apart by their IP addres
 
 2. Wait for your host to reply that the server sees the real address of each visitor.
 
-## Test the result
+## How do I test the result?
 
 Do this test with two devices on two different networks. For example, use a computer on your office Wi-Fi and a phone on mobile data.
 

@@ -7,7 +7,7 @@ audience: site owners
 
 # How to connect an AI assistant
 
-You can connect an AI app to your site from the Pluximo menu. The app can then tell you which shoppers are blocked and unblock them.
+You can connect an AI assistant to your WordPress site from the Pluximo menu. The assistant can then tell you which shoppers are blocked and unblock them.
 
 ## Before you start
 
@@ -15,10 +15,10 @@ You need these items:
 
 - WordPress 6.9 or later.
 - A site address that starts with `https://`.
-- An Administrator account. The Connect AI tab needs the `manage_options` capability.
+- An Administrator account.
 - One of these AI apps: VS Code, Cursor, Claude Code, ChatGPT Desktop, or Claude Desktop.
 
-## Connect the app
+## How do I connect an AI assistant?
 
 1. In your WordPress dashboard, go to `Pluximo > Extensions & Support`.
 2. Click the Connect AI tab.
@@ -31,9 +31,9 @@ You need these items:
 
 Do not leave the page before you finish step 5. The tab shows the connection links only once. If you leave, disconnect and connect again.
 
-Keep the links private. Anyone with them can use your site with your account.
+Keep the links private. The AI assistant acts as your account, though it can use only your site's AI tools and not other parts of WordPress.
 
-## Make sure that the connection works
+## How do I make sure the connection works?
 
 1. In your AI app, send this prompt:
 

@@ -7,14 +7,14 @@ audience: site owners
 
 # Get started with Checkout Bot Shield
 
-In this tutorial, you activate the plugin and watch it block a fourth checkout attempt. Then you find the blocked attempt in the WooCommerce logs. It takes about 10 minutes.
+Follow this tutorial to get started with Checkout Bot Shield, watch it block a fourth checkout attempt, and find the entry in your WooCommerce logs. It takes about 10 minutes.
 
-## Before you start
+## What do you need to get started with Checkout Bot Shield?
 
 You need these items:
 
 - WordPress 6.5 or later and PHP 8.2.35 or later.
-- WooCommerce, installed and active.
+- WooCommerce 8.0 or later, installed and active.
 - A product that you can buy on your own store.
 - A payment method that does not charge money, for example Cash on delivery.
 

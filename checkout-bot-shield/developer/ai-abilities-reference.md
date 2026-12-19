@@ -7,7 +7,7 @@ audience: developers
 
 # AI abilities reference
 
-Checkout Bot Shield registers three abilities with the WordPress Abilities API. The source is `includes/Mcp/ShieldAbilities.php`.
+Checkout Bot Shield registers three AI abilities with the WordPress Abilities API. The source is `includes/Mcp/ShieldAbilities.php`.
 
 ## Common details
 
@@ -22,6 +22,14 @@ Checkout Bot Shield registers three abilities with the WordPress Abilities API. 
 With the MCP Adapter plugin active, the default MCP server at `/wp-json/mcp/mcp-adapter-default-server` exposes these abilities to AI apps.
 
 The Abilities API validates the input against the input schema before the callback runs. The errors in the tables below come from the callbacks. Every error has an HTTP status in its `data`.
+
+## How do AI abilities authenticate?
+
+Connections created from `Pluximo > Extensions & Support` (Connect AI tab) use WordPress Application Passwords managed by `Pluximo\Foundation\AiConnection` (`modules/foundation/src/AiConnection.php`).
+
+- Application Password name format: `Pluximo AI YYYY-MM-DD HH:MM` (matched by `AiConnection::owns()` with `/^Pluximo AI \d{4}-\d{2}-\d{2} \d{2}:\d{2}$/` so passwords from other products sharing the prefix are not claimed).
+- REST route restriction (`rest_pre_dispatch`, `AiConnection::limit_to_mcp()`): any non-MCP REST request authenticated with one of these Application Passwords fails with `WP_Error` code `pluximo_ai_route_forbidden` (HTTP `403`, message `This AI connection can only use the MCP route.`).
+- XML-RPC restriction (`wp_authenticate_application_password_errors`, `AiConnection::block_xmlrpc()`): XML-RPC authentication fails with `WP_Error` code `pluximo_ai_xmlrpc_forbidden` (message `This AI connection can only use the MCP route.`).
 
 ## Shared input fields
 
